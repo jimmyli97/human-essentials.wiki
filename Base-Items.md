@@ -1,14 +1,14 @@
-*"Organization" and "diaperbank" are used interchangeably in this document*
+*"Organization" and "essentials bank" are used interchangeably in this document*
 
 # Overview
 Base Items were added as a significant refactor in Issue #314. There is a model, `BaseItem`, that all `Item`s derive from (though it is not a subclass). There are two endpoints: a read-only global public one, and a read/write Super Admin endpoint. 
 
-When an organization is created, all the existing `BaseItem` records are replicated as `Item` instances for that organization. Organizations have read/write access to their own `Item`s. Practically speaking, this allows each Diaperbank's inventory offerings to be siloed and customized to their needs while still allowing a sensible set of default items which all organizations and partners have access to. 
+When an organization is created, all the existing `BaseItem` records are replicated as `Item` instances for that organization. Organizations have read/write access to their own `Item`s. Practically speaking, this allows each Essentials bank's inventory offerings to be siloed and customized to their needs while still allowing a sensible set of default items which all organizations and partners have access to. 
 
 Each `BaseItem` has a "Partner Key" (a short string `/[a-z0-9_]{4,}/`) that is used as a contextual lookup index (effectively equivalent to an `:id` field, that can be used meaningfully from Partner requests.)
 
 ## Purpose
-The Base Item subsystem is so that organizations have the ability to customize the kind of inventory offered by their Diaperbank: not all organizations may carry the same kinds of products. Feedback from some Diaperbanks indicated that they would like to name or classify their inventory slightly differently, or to omit some items entirely if they aren't ever carried. Not all Diaperbanks run exactly the same, and it would be far more bloating to make the system satisfy all of them *and* it would create a potential hardship (particularly for smaller diaperbanks or those with narrower need) to force all diaperbanks to adhere to certain inventory sets in order to use our software.
+The Base Item subsystem is so that organizations have the ability to customize the kind of inventory offered by their Essentials bank: not all organizations may carry the same kinds of products. Feedback from some Essentials banks indicated that they would like to name or classify their inventory slightly differently, or to omit some items entirely if they aren't ever carried. Not all Essentials banks run exactly the same, and it would be far more bloating to make the system satisfy all of them *and* it would create a potential hardship (particularly for smaller essentials banks or those with narrower need) to force all essentials banks to adhere to certain inventory sets in order to use our software.
 
 # Architecture
 A `BaseItem` instance serves two primary purposes, architecturally:
