@@ -1,16 +1,16 @@
 This document is intended for general reference, but primarily for facilitating on-boarding of developers that are new to Human Essentials. Please feel free to contribute to this document, but bear in mind:
 
  - The purpose of this document is to provide a preliminary understanding of how this app functions
- - The audience is "Rails developers", so it's ok to use Rails jargon, but concepts related to diaperbanking may need to be explained
+ - The audience is "Rails developers", so it's ok to use Rails jargon, but concepts related to essentials banking may need to be explained
  - Aim for a level of specificity that is functional: it should explain how data flows through the app, but avoid being overly technical about implementation, unless it's particularly noteworthy or a potential danger area
 
 # Background
-Diaperbanks are similar to Foodbanks, if you've heard of those before. They are small repositories of sanitary materials primarily used by infants and children, and the typical recipients are underprivileged or lower-income families. According to the National Diaperbank Network (NBDN), there are ~120 registered diaperbanks, and likely many others that are not registered with the NBDN. Diaperbanks also occasionally provide other sanitary materials such as menstrual supplies, car seats, and other items that can be dispensed to defray the costs of child-rearing.
+Essentials banks (which include diaperbanks, the most common type) are similar to Foodbanks, if you've heard of those before. They are small repositories of sanitary materials primarily used by infants and children, and the typical recipients are underprivileged or lower-income families. According to the National Diaperbank Network (NBDN), there are ~240 registered diaperbanks, and likely many others that are not registered with the NBDN. Essentials banks also occasionally provide other sanitary materials such as menstrual supplies, car seats, and other items that can be dispensed to defray the costs of child-rearing.
 
-One of the biggest problems consistently faced by Diaperbanks is the means to track their inventory, which sometimes sprawls across multiple storage locations. Most of them typically come up with some spreadsheet-based solution (Excel, Google Sheets, etc.), though some have used free or low-cost inventory software applications. Both solutions present challenges, either lack of data integrity and high labor cost in maintenance (the former) or lack of extensibility for adapting to new features (the latter).
+One of the biggest problems consistently faced by Essentials banks is the means to track their inventory, which sometimes sprawls across multiple storage locations. Most of them typically come up with some spreadsheet-based solution (Excel, Google Sheets, etc.), though some have used free or low-cost inventory software applications. Both solutions present challenges, either lack of data integrity and high labor cost in maintenance (the former) or lack of extensibility for adapting to new features (the latter).
 
 # Purpose
-This application is a solution that is custom-tailored around the specific needs of Diaperbanks. We initially worked directly with several diaperbanks to ascertain exactly how we could best meet their needs with software, and we offer it to them for free, since many diaperbanks are volunteer-driven and/or grant-funded, and any money they would spend on an application is money diverted from swaddling children.
+This application is a solution that is custom-tailored around the specific needs of Essentials banks. We initially worked directly with several diaperbanks to ascertain exactly how we could best meet their needs with software, and we offer it to them for free, since many Essentials banks are volunteer-driven and/or grant-funded, and any money they would spend on an application is money diverted from swaddling children.
 
 This application handles inventory, donations, distribution, partner requests, and partner client data.
 
@@ -23,7 +23,7 @@ Before we delve into the inner-workings of how this application functions, we'll
 ![diaperbase-diagram](https://user-images.githubusercontent.com/502363/51081485-5eb49100-16be-11e9-9d10-c8bfa6572968.jpg)
 
 ### Intake
-A Diaperbank will acquire inventory primarily through one of two methods: a **Donation** or a **Purchase**. Purchases are straightforward; the Diaperbank spends its own money to purchase inventory. Donations can be received through a few different means.
+An Essentials bank will acquire inventory primarily through one of two methods: a **Donation** or a **Purchase**. Purchases are straightforward; the Essentials bank spends its own money to purchase inventory. Donations can be received through a few different means.
 
 **Diaperdrives** are like food drives -- a campaign, typically with advertisement to the community, for the general public to provide needed items to the diaperbank. Sometimes people will also donate inventory at a local **Donation Site**, outside of a Diaperdrive. Other than those two primary methods, there is a miscellaneous classification for diapers that are received (but not purchased) through other means.
 
@@ -34,16 +34,16 @@ Donations that don't fit into either of those types are classified as "Miscellan
 Both Donation Sites and Diaper Drives have to be created in the application beforehand, but can be used repeatedly after that.
 
 ### Retention
-All inventory is physically stored at **Storage Locations**. This is one area where the application is particularly useful, as some storage locations accrue large quantities of inventory over time. Each storage location can contain any number of **Items** or types of items, and if a diaper bank has multiple storage locations, it is possible for the same item type to exist at multiple locations. 
+All inventory is physically stored at **Storage Locations**. This is one area where the application is particularly useful, as some storage locations accrue large quantities of inventory over time. Each storage location can contain any number of **Items** or types of items, and if an Essentials bank has multiple storage locations, it is possible for the same item type to exist at multiple locations. 
 
-Sometimes, the diaper banks will need to make a correction, though this application calls them **Adjustment**s.
+Sometimes, the Essentials banks will need to make a correction to the amount in inventory, though this application calls them **Adjustment**s.
 
-When a diaper bank wants to move inventory from one storage location to another, they do so with a **Transfer**.
+When an Essentials bank wants to move inventory from one storage location to another, they do so with a **Transfer**.
 
 ### Output
-When inventory leaves a diaper bank, it does so via a **Distribution**. These are either created implicitly from inbound Partner **Requests**, or created explicitly via the menu interface. When they are created explicitly, they pull from a single designated Storage Location, and are built in a similar fashion to Donations, Adjustments, Transfers, etc -- items are added and quantities are specified.
+When inventory leaves an Essentials bank, it does so via a **Distribution**. These are either created implicitly from inbound Partner **Requests**, or created explicitly via the menu interface. When they are created explicitly, they pull from a single designated Storage Location, and are built in a similar fashion to Donations, Adjustments, Transfers, etc -- items are added and quantities are specified.
 
-Distributions can be exported as PDFs, which diaper banks can use as printable manifests for the packages sent to the community partner.
+Distributions can be exported as PDFs, which Essentials banks can use as printable manifests for the packages sent to the community partner.
 
 Community Partners then dispense the items they receive to the clients / families.
 
@@ -51,31 +51,31 @@ Community Partners then dispense the items they receive to the clients / familie
 This section is a more detailed, and more technical, explanation of how the application works, internally.
 
 ## Multi-Tenancy
-This application is multi-tenant -- that is, each Diaper Bank (used interchangeably in this documentation with **Organization**) and Partner has its own templated "section" of the application, and may act in that section without concern that its changes will affect other organizations (and vice versa).
+This application is multi-tenant -- that is, each Super Admin, Essentials Bank (used interchangeably in this documentation with **Organization**) and Partner has its own templated "section" of the application, and may act in that section without concern that its changes will affect other sections (and vice versa).
 
-When a user is signed-in, they are automatically "isolated" to their organizational space, as indicated by the URL (which features a short-code of their organization in it).
+When a user is signed-in, they are automatically "isolated" to their section's space, as indicated by the URL (which features a short-code of their section in it).
 
 ### Users
-There are three scopes/user roles in this application:
+There are three sections/scopes/user roles in this application:
 
 #### Super Admin Scope
- - manage diaper banks and their partners
- - manage default items for diaper banks and partners
+ - manage essentials banks and their partners
+ - manage default items for essentials banks and partners
  - manage user roles
 
-#### Organization/Diaper Bank Scope
+#### Organization/Essentials Bank Scope
  - tracking incoming, outgoing, and retained inventory in a robust manner
- - providing reports and status of the inventory to the diaperbanks
+ - providing reports and status of the inventory to the essentials banks
  - facilitating their reporting needs (to both the NBDN as well as any Grantors and community partners)
  - approving incoming requests from community partners and making distributions
  - managing donation sources: product supply drives, donation sites, manufacturer donations, and vendor purchased donations
  
-Every Diaper Bank has a user who is the "organization admin", typically the first user to sign up. This user can perform administrative privileges in the Diaper Bank, such as changing the descriptive details, inviting other users, etc. Additional users are able to use most of the functions of their Diaper Bank space.
+Every Essentials Bank has a user who is the "organization admin", typically the first user to sign up. This user can perform administrative privileges in the Essentials Bank, such as changing the descriptive details, inviting other users, etc. Additional users are able to use most of the functions of their Essentials Bank space.
 
  #### Partner Scope
  - directly track data of families, children, and recipients of sanitary supplies
- - make requests for supplies from their Diaper Bank
- - track distributions (approved requests) from their Diaper Bank
+ - make requests for supplies from their Essentials Bank
+ - track distributions (approved requests) from their Essentials Bank
 
 ## Items
 These are an important, but perhaps not immediately intuitive, aspect of the application. Items are, for example, "3T Diapers", or "Baby Wipes", or "Boys Batman 4T Diapers" -- they can be as generic or as specific as necessary, and organizations have full control over what items they use in their instance of Human Essentials.
@@ -135,17 +135,17 @@ For the second item, after the `BaseItem` is retrieved, it consults back to the 
 
 (Note - in the following sections, the term "diaper bank" and "organization" are used interchangably.
 
-**Adjustment** - When a diaper bank has to make a change to its on-hand inventory totals, it creates an adjustment. A single adjustment can record the change of quantities for multiple different kinds of items. These adjustments create a record internally for transaction and are the only interface for an organization to make direct changes to their inventories. They are internally modeled as `Adjustment`.
+**Adjustment** - When an Essentials bank has to make a change to its on-hand inventory totals, it creates an adjustment. A single adjustment can record the change of quantities for multiple different kinds of items. These adjustments create a record internally for transaction and are the only interface for an organization to make direct changes to their inventories. They are internally modeled as `Adjustment`.
 
 **Base Item** - This is the abstract base type for an Item object, and is used as the source of replication when a new organization is created. Every Item must inherit from a Base Item. 
 
-**Diaper Drive** - This is similar to a fund-raiser or food-drive. It is an often advertised campaign to the community with a declared intention to encourage donations from community members. Sometimes the Diaperdrive is held by individuals or organizations that are not the Diaperbank themselves. Diaperbanks like to track data on how successful their diaperdrives are, so we provide a means to track it. Internally, this is represented by the `DiaperDriveParticipant` model.
+**Diaper Drive** - This is similar to a fund-raiser or food-drive. It is an often advertised campaign to the community with a declared intention to encourage donations from community members. Sometimes the Diaperdrive is held by individuals or organizations that are not the Essentials bank themselves. Essentials banks like to track data on how successful their diaperdrives are, so we provide a means to track it. Internally, this is represented by the `DiaperDriveParticipant` model.
 
-**Distribution** - These are how diaper banks issue inventory to community partners. A distribution can sometimes be connected with a request from a Partner, but this isn't strictly required. The distribution builds a manifest of items & quantities and ultimately handles the removal of inventory in a transaction. It's the primary interface for reducing inventory.
+**Distribution** - These are how essentials banks issue inventory to community partners. A distribution can sometimes be connected with a request from a Partner, but this isn't strictly required. The distribution builds a manifest of items & quantities and ultimately handles the removal of inventory in a transaction. It's the primary interface for reducing inventory.
 
-**Donation** - This is one of the two ways that inventory is added to a Diaperbank. Donations are inventory that is provided at no cost to the Diaperbank. Internally, they are represented by the `Donation` model. These are the primary interface for adding inventory to a diaper bank. When a donation completes, it creates a transaction to add the inventory.
+**Donation** - This is one of the two ways that inventory is added to an Essentials bank. Donations are inventory that is provided at no cost to the Essentials bank. Internally, they are represented by the `Donation` model. These are the primary interface for adding inventory to an Essentials bank. When a donation completes, it creates a transaction to add the inventory.
 
-**Donation Site** - These are physical locations where the general public can bring needed inventory to be donated to the Diaperbank. They have a geographical address and are generally named. Internally, they are represented by the `DonationSite` model.
+**Donation Site** - These are physical locations where the general public can bring needed inventory to be donated to the Essentials bank. They have a geographical address and are generally named. Internally, they are represented by the `DonationSite` model.
 
 **Inventory Item** - These are an abstract "box" that records an item type with a quantity, and is generally held by a Storage Location. It is internally represented by the `InventoryItem` model. (See also: Line Item)
 
@@ -155,11 +155,11 @@ For the second item, after the `BaseItem` is retrieved, it consults back to the 
 
 **Line Item** - These are an abstract "box" that records an item type with a quantity, and is generally held by a model that is transporting inventory through the flow of the system (i.e. it is usually used when transferring inventory from one place to another, such as via donations). It is internally represented with the `LineItem` model. (See also: Inventory Item)
 
-**Organization** - Internally, the `Organization` model represents Diaper Banks only. Front-facing, Organization can refer to either a Diaper Bank or a Partner.
+**Organization** - Internally, the `Organization` model represents Essentials Banks only. Front-facing, Organization can refer to either an Essentials Bank or a Partner.
 
-**Partner** - This refers to a "Community Partner", an individual or organization in the surrounding community that works directly with the families, tracks their data, and schedules distributions of diapers and sanitary supplies. Sometimes this will be referred to as a "Partner Organization" or "Community Partner". Partners request disbursements of inventory from a Diaperbank, the Diaperbank fulfills those requests, and then the Partner provides them to the families. Internally represented with the `Partner` model.
+**Partner** - This refers to a "Community Partner", an individual or organization in the surrounding community that works directly with the families, tracks their data, and schedules distributions of diapers and sanitary supplies. Sometimes this will be referred to as a "Partner Organization" or "Community Partner". Partners request disbursements of inventory from an Essentials bank, the Essentials bank fulfills those requests, and then the Partner provides them to the families. Internally represented with the `Partner` model.
 
-**Purchase** - This is inventory that was purchased for cash by the diaperbank, directly. We track these so that the diaperbanks can report how much money they spent directly on inventory. Internally, these are represented by the `Purchase` model.
+**Purchase** - This is inventory that was purchased for cash by the Essentials bank, directly. We track these so that the Essentials banks can report how much money they spent directly on inventory. Internally, these are represented by the `Purchase` model.
 
 **Request** - Requests are initially created by Partners. They are tracked internally and are transformed into Distributions. These are represented internally by the `Request` model.
 
