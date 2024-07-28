@@ -4,7 +4,7 @@
 * Rails
 * PostgresDB
 * Puma
-* Instance is used for all Diaper Banks (hosted service, not federated or self-hosted)
+* Instance is used for all Essentials Banks (hosted service, not federated or self-hosted)
 
 ## Production Activity
 
