@@ -10,7 +10,7 @@ Essentials Banks (which include diaperbanks, the most common type) are similar t
 One of the biggest problems consistently faced by Essentials Banks is the means to track their inventory, which sometimes sprawls across multiple storage locations. Most of them typically come up with some spreadsheet-based solution (Excel, Google Sheets, etc.), though some have used free or low-cost inventory software applications. Both solutions present challenges, either lack of data integrity and high labor cost in maintenance (the former) or lack of extensibility for adapting to new features (the latter).
 
 # Purpose
-This application is a solution that is custom-tailored around the specific needs of Essentials Banks. We initially worked directly with several diaperbanks to ascertain exactly how we could best meet their needs with software, and we offer it to them for free, since many Essentials Banks are volunteer-driven and/or grant-funded, and any money they would spend on an application is money diverted from swaddling children.
+This application is a solution that is custom-tailored around the specific needs of Essentials Banks. We initially worked directly with several Essentials Banks to ascertain exactly how we could best meet their needs with software, and we offer it to them for free, since many Essentials Banks are volunteer-driven and/or grant-funded, and any money they would spend on an application is money diverted from swaddling children.
 
 This application handles inventory, donations, distribution, partner requests, and partner client data.
 
