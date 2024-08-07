@@ -25,13 +25,13 @@ Before we delve into the inner-workings of how this application functions, we'll
 ### Intake
 An Essentials Bank will acquire inventory primarily through one of two methods: a **Donation** or a **Purchase**. Purchases are straightforward; the Essentials Bank spends its own money to purchase inventory. Donations can be received through a few different means.
 
-**Diaperdrives** are like food drives -- a campaign, typically with advertisement to the community, for the general public to provide needed items to the Essentials Bank. Sometimes people will also donate inventory at a local **Donation Site**, outside of a Diaperdrive. Other than those two primary methods, there is a miscellaneous classification for diapers that are received (but not purchased) through other means.
+**Product Drives** are like food drives -- a campaign, typically with advertisement to the community, for the general public to provide needed items to the Essentials Bank. Sometimes people will also donate inventory at a local **Donation Site**, outside of a Product Drive. Other than those two primary methods, there is a miscellaneous classification for diapers that are received (but not purchased) through other means.
 
 Donations can also dropped off at **Donation Sites**. These are locations that have been designated as places where people can drop off donations.
 
 Donations that don't fit into either of those types are classified as "Miscellaneous Donations."
 
-Both Donation Sites and Diaper Drives have to be created in the application beforehand, but can be used repeatedly after that.
+Both Donation Sites and Product Drives have to be created in the application beforehand, but can be used repeatedly after that.
 
 ### Retention
 All inventory is physically stored at **Storage Locations**. This is one area where the application is particularly useful, as some storage locations accrue large quantities of inventory over time. Each storage location can contain any number of **Items** or types of items, and if an Essentials Bank has multiple storage locations, it is possible for the same item type to exist at multiple locations. 
@@ -118,7 +118,7 @@ Suggested uses include:
 Organization barcodes always take precedence when they do a lookup.
 
 ### Global Barcodes
-These are barcodes that act as "fall-throughs" and will generally be used to track product UPCs and map them to the appropriate Base Item type. (For example: pointing the UPC for 40 Huggies 3T, 48 Pampers 3T, and 24 Luvs 3T diaper packs all to the "3T Diapers" Base Item type). These are only entered by Site Administrators, and must always point to a Base Item type.
+These are barcodes that act as "fall-throughs" and will generally be used to track product UPCs and map them to the appropriate Base Item type. (For example: pointing the UPC for 40 Huggies 3T, 48 Pampers 3T, and 24 Luvs 3T diaper packs all to the "3T Diapers" Base Item type). These are only entered by Super Admins, and must always point to a Base Item type.
 
 ### Barcode Retrieval
 Barcode records are either connected to an organization and an `Item`, or they are labeled "global" and connected to a `BaseItem`. When a lookup is requested, it will look up the barcode (by its value) with this order of priority (this was established in [#593](/rubyforgood/diaper/issues/593)):
@@ -139,7 +139,7 @@ For the second item, after the `BaseItem` is retrieved, it consults back to the 
 
 **Base Item** - This is the abstract base type for an Item object, and is used as the source of replication when a new organization is created. Every Item must inherit from a Base Item. 
 
-**Diaper Drive** - This is similar to a fund-raiser or food-drive. It is an often advertised campaign to the community with a declared intention to encourage donations from community members. Sometimes the Diaperdrive is held by individuals or organizations that are not the Essentials Bank themselves. Essentials Banks like to track data on how successful their diaperdrives are, so we provide a means to track it. Internally, this is represented by the `DiaperDriveParticipant` model.
+**Product Drive** - This is similar to a fund-raiser or food-drive. It is an often advertised campaign to the community with a declared intention to encourage donations from community members. Sometimes the Product Drive is held by individuals or organizations that are not the Essentials Bank themselves. Essentials Banks like to track data on how successful their Product Drives are, so we provide a means to track it. Internally, this is represented by the `ProductDriveParticipant` model.
 
 **Distribution** - These are how Essentials Banks issue inventory to community partners. A distribution can sometimes be connected with a request from a Partner, but this isn't strictly required. The distribution builds a manifest of items & quantities and ultimately handles the removal of inventory in a transaction. It's the primary interface for reducing inventory.
 
@@ -169,5 +169,7 @@ For the second item, after the `BaseItem` is retrieved, it consults back to the 
 
 ## History
 **DiaperBase** - This was the old name for Human Essentials.
+
+**DiaperDrive** - This was the old name for Product Drives.
 
 **PartnerBase** - This was a separate app (archived [here](https://github.com/rubyforgood/partner)) for Partners before it was merged into the Human Essentials app. It was a companion application built in-tandem with this application. It interfaced directly with the Community Partners that work with the recipients of the sanitary supplies. 
